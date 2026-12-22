@@ -9,7 +9,7 @@ Site institucional e portfólio interativo da **P2K Studio** (`@p2kstudio`), des
 - **Experiência cinematográfica acessível**:
   - Hero circular interativo com tipografia em arco rotativa e cena 3D em **Three.js** (carregamento sob demanda, pausa fora de vista, fallback sem WebGL e controle de pausa).
   - Vitrine em esteira (cápsulas verticais 9:16 com controle de pausa no desktop e carrossel `scroll-snap` no mobile).
-  - Faixa editorial com paralaxe vertical e texto cinético via **GSAP ScrollTrigger**.
+  - Foto da equipe com opção de ampliar e movimento suave via **GSAP ScrollTrigger** no desktop.
   - Serviços selecionáveis em pedestais escalonados integrados ao formulário e ao Drawer de Seleção.
   - Portfólio interativo com filtros por segmento, Lightbox completo e links verificáveis para as publicações originais no Instagram.
   - Provas sociais 100% verificáveis (Case Festival da Costela / ON TV USA com 124.936 visualizações orgânicas, Prêmio Tudo Para Brasileiros no NASA Kennedy Space Center e comentários públicos reais).

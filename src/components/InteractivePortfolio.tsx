@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Eye, Instagram, MapPin, Plus } from 'lucide-react';
-import type { Locale, PortfolioCategory, PortfolioItem } from '../types';
+import type { Locale, PortfolioFilter, PortfolioItem } from '../types';
 import { PORTFOLIO_ITEMS, UI_COPY } from '../data/content';
 import { BrandArcUnderline } from './P2kLogo';
 
@@ -11,7 +11,8 @@ interface InteractivePortfolioProps {
   onInspectItem: (item: PortfolioItem) => void;
 }
 
-const CATEGORY_ORDER: PortfolioCategory[] = [
+const CATEGORY_ORDER: PortfolioFilter[] = [
+  'featured',
   'all',
   'events',
   'brands',
@@ -26,12 +27,12 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
   onInspectItem,
 }) => {
   const copy = UI_COPY[locale];
-  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('all');
+  const [activeCategory, setActiveCategory] = useState<PortfolioFilter>('featured');
 
-  const filteredItems =
-    activeCategory === 'all'
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+  const filteredItems = PORTFOLIO_ITEMS.filter((item) => {
+    if (activeCategory === 'featured') return item.featuredIn === 'portfolio';
+    return activeCategory === 'all' || item.category === activeCategory;
+  });
 
   return (
     <section
@@ -66,7 +67,7 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
                   ? 'Filtrar portafolio por categoría'
                   : 'Filtrar portfólio por categoria'
             }
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 lg:justify-end"
           >
             {CATEGORY_ORDER.map((cat) => {
               const isActive = activeCategory === cat;
@@ -84,6 +85,7 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
                   }`}
                 >
                   {copy.portfolio.categories[cat]}
+                  {cat === 'all' && <span className="metric ml-1.5">({PORTFOLIO_ITEMS.length})</span>}
                 </button>
               );
             })}
@@ -103,7 +105,7 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
                     : 'border-[#120B1E]/10 shadow-[0_10px_28px_rgba(18,11,30,0.05)] hover:shadow-[0_20px_44px_rgba(18,11,30,0.1)]'
                 }`}
               >
-                {/* Media Container (Single Accessible Trigger Button — No Duplicate Eye Button) */}
+                {/* Media Container (Single Accessible Trigger Button, No Duplicate Eye Button) */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#140E20]">
                   <button
                     type="button"
@@ -113,7 +115,7 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
                   >
                     <img
                       src={item.image}
-                      alt={`${item.title[locale]} — ${item.client[locale]} (${item.location})`}
+                      alt={`${item.title[locale]}, ${item.client[locale]} (${item.location})`}
                       loading="lazy"
                       width={600}
                       height={750}
@@ -134,13 +136,13 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
 
                   {/* Top Category Badge */}
                   <div className="pointer-events-none absolute top-3.5 left-3.5">
-                    <span className="px-3 py-1 rounded-full bg-[#0B0712]/78 backdrop-blur-sm border border-white/15 text-white text-[10.5px] font-mono uppercase tracking-[0.12em]">
+                    <span className="px-3 py-1 rounded-full bg-[#0B0712]/78 backdrop-blur-sm border border-white/15 text-white text-[10.5px] font-label uppercase tracking-[0.12em]">
                       {item.categoryLabel[locale]}
                     </span>
                   </div>
 
                   {/* Bottom Location Tag over Photo */}
-                  <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-mono">
+                  <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-label">
                     <MapPin className="w-3.5 h-3.5 text-[#F59342] shrink-0" aria-hidden="true" />
                     <span className="truncate">{item.location}</span>
                   </div>
@@ -149,7 +151,7 @@ export const InteractivePortfolio: React.FC<InteractivePortfolioProps> = ({
                 {/* Card Copy & Actions */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <p className="text-xs font-mono text-[#B42254] font-medium truncate">
+                    <p className="text-xs font-label text-[#B42254] font-medium truncate">
                       {item.client[locale]}
                     </p>
                     <h3 className="mt-1 font-display font-bold text-[19px] leading-snug text-[#120B1E]">

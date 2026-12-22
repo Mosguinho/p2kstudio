@@ -30,12 +30,14 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
   const [trackPaused, setTrackPaused] = useState(false);
   const mobileRailRef = useRef<HTMLDivElement | null>(null);
 
-  const featuredItems = PORTFOLIO_ITEMS.filter((item) => item.featuredInMarquee);
+  const featuredItems = PORTFOLIO_ITEMS.filter((item) => item.featuredIn === 'marquee');
 
   const scrollMobileRail = (dir: 'prev' | 'next') => {
     const rail = mobileRailRef.current;
     if (!rail) return;
-    const step = Math.round(rail.clientWidth * 0.82);
+    const card = rail.querySelector('article');
+    if (!card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(rail).columnGap);
     rail.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
   };
 
@@ -65,7 +67,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
 
         {/* Top Category Pill */}
         <div className="relative z-10 pt-2 flex justify-center">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/85 text-[#4E465E] text-[11px] font-mono uppercase tracking-[0.12em] shadow-xs">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/85 text-[#4E465E] text-[11px] font-label uppercase tracking-[0.12em] shadow-xs">
             {item.categoryLabel[locale]}
           </span>
         </div>
@@ -74,7 +76,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
         <div className="relative z-10 my-3.5 mx-auto w-full aspect-[3/4] rounded-[118px] overflow-hidden bg-[#140E20] shadow-md">
           <img
             src={item.image}
-            alt={isDuplicate ? '' : `${item.title[locale]} — ${item.client[locale]}`}
+            alt={isDuplicate ? '' : `${item.title[locale]}, ${item.client[locale]}`}
             loading="lazy"
             width={600}
             height={800}
@@ -132,7 +134,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
           <p className="mt-1 text-xs font-medium text-[#B42254] truncate">
             {item.client[locale]}
           </p>
-          <p className="mt-0.5 text-[11px] font-mono text-[#4E465E] truncate">
+          <p className="mt-0.5 text-[11px] font-label text-[#4E465E] truncate">
             {item.location}
           </p>
         </div>
@@ -143,7 +145,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
   return (
     <section
       id="vitrine"
-      className="relative bg-[#F8F6F4] text-[#120B1E] pt-16 sm:pt-24 pb-16 sm:pb-24 rounded-t-[32px] sm:rounded-t-[48px] -mt-6 z-20"
+      className="relative bg-[#F8F6F4] text-[#120B1E] pt-16 sm:pt-24 pb-16 sm:pb-24 rounded-[32px] sm:rounded-[48px] -mt-6 z-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         <p className="font-editorial italic text-[20px] sm:text-[24px] text-[#B42254]">
@@ -161,11 +163,11 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
         </p>
       </div>
 
-      {/* MOBILE: Touch-First Snap Carousel with Peek of Next Card + Manual Arrows */}
-      <div className="mt-10 md:hidden">
+      {/* Manual carousel for mobile and reduced motion */}
+      <div className="mt-10 md:motion-safe:hidden">
         <div
           ref={mobileRailRef}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-[9vw] pb-4 no-scrollbar"
+          className="flex gap-4 overflow-x-auto md:max-w-7xl md:mx-auto md:px-6 snap-x snap-mandatory px-[9vw] pb-4 no-scrollbar"
           aria-label="P2K Studio Showcase"
         >
           {featuredItems.map((item) => renderCapsuleCard(item, 'mob', true, false))}
@@ -199,7 +201,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
       </div>
 
       {/* DESKTOP & TABLET: Infinite Seamless Capsule Marquee (Duplicate Track Hidden from A11y Tree) */}
-      <div className="hidden md:block mt-12 relative overflow-hidden">
+      <div className="hidden md:motion-safe:block mt-12 mx-auto max-w-[82rem] relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-16 lg:w-32 bg-gradient-to-r from-[#F8F6F4] to-transparent z-20"
@@ -228,7 +230,7 @@ export const VitrineMarquee: React.FC<VitrineMarqueeProps> = ({
             type="button"
             onClick={() => setTrackPaused((p) => !p)}
             aria-pressed={trackPaused}
-            className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#120B1E]/18 bg-white text-[#120B1E] text-xs font-mono uppercase tracking-[0.14em] inline-flex items-center gap-2 hover:border-[#B42254] transition-colors cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#120B1E]/18 bg-white text-[#120B1E] text-xs font-label uppercase tracking-[0.14em] inline-flex items-center gap-2 hover:border-[#B42254] transition-colors cursor-pointer"
           >
             {trackPaused ? (
               <Play className="w-3.5 h-3.5 text-[#B42254]" aria-hidden="true" />

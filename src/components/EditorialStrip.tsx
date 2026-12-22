@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { Maximize2, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Locale } from '../types';
@@ -6,117 +7,97 @@ import { UI_COPY } from '../data/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface EditorialStripProps {
-  locale: Locale;
-}
+const crewPhoto = '/images/p2k/crew-team-ontv.webp';
 
-export const EditorialStrip: React.FC<EditorialStripProps> = ({ locale }) => {
-  const copy = UI_COPY[locale];
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const bgImgRef = useRef<HTMLImageElement | null>(null);
-  const kineticTextRef = useRef<HTMLDivElement | null>(null);
+export function EditorialStrip({ locale }: { locale: Locale }) {
+  const { editorial, portfolio, about } = UI_COPY[locale];
+  const photoRef = useRef<HTMLImageElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const photo = photoRef.current;
+    if (!photo) return;
 
-    const ctx = gsap.context(() => {
-      if (bgImgRef.current) {
-        gsap.fromTo(
-          bgImgRef.current,
-          { yPercent: -8 },
-          {
-            yPercent: 8,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      }
-
-      if (kineticTextRef.current) {
-        gsap.fromTo(
-          kineticTextRef.current,
-          { xPercent: 4 },
-          {
-            xPercent: -14,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      }
-    }, section);
-
-    return () => ctx.revert();
+    // Pan within the portrait crop without scaling the source or covering faces.
+    const media = gsap.matchMedia();
+    media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(photo, { objectPosition: '50% 26%' }, {
+        objectPosition: '50% 36%',
+        ease: 'none',
+        scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+    });
+    return () => media.revert();
   }, []);
-
-  const crewAlt =
-    locale === 'en'
-      ? 'Full P2K Studio production crew on set in Orlando, Florida'
-      : locale === 'es'
-        ? 'Equipo completo de P2K Studio en producción en Orlando, Florida'
-        : 'Equipe completa P2K Studio em produção em Orlando, Flórida';
 
   return (
     <section
-      ref={sectionRef}
-      aria-label={copy.editorial.eyebrow}
-      className="relative h-[64vh] min-h-[450px] md:h-[78vh] md:min-h-[560px] max-h-[820px] w-full overflow-hidden bg-[#0B0712] flex flex-col justify-between"
+      id="equipe"
+      aria-labelledby="team-heading"
+      className="relative overflow-hidden bg-[#0B0712] py-14 sm:py-20 lg:py-24"
     >
-      {/* Full-bleed Authentic Behind-the-Scenes Crew Photograph with Vertical Parallax */}
-      <img
-        ref={bgImgRef}
-        src="/images/p2k/crew-team-ontv.webp"
-        alt={crewAlt}
-        loading="lazy"
-        width={1080}
-        height={1440}
-        className="absolute -inset-y-[12%] inset-x-0 w-full h-[124%] object-cover object-[50%_18%] md:object-[50%_22%]"
-      />
-
-      {/* High-Contrast Cinematic Scrim (Ensures AAA Text Contrast Over Photo) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0B0712]/96 via-[#0B0712]/48 to-[#0B0712]/82"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_55%,#4b1b43,transparent_62%)]"
       />
-
-      {/* Oversized Horizontal Kinetic Display Strip (Positioned cleanly in upper ceiling band above crew) */}
-      <div className="relative z-10 pt-5 sm:pt-7 overflow-hidden select-none">
-        <div
-          ref={kineticTextRef}
-          aria-hidden="true"
-          className="whitespace-nowrap font-display font-extrabold text-[36px] sm:text-[54px] lg:text-[74px] leading-none tracking-[0.04em] text-white/24 uppercase"
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-4 sm:px-8 lg:grid-cols-[1.55fr_1fr] lg:gap-14 xl:gap-20">
+        <button
+          type="button"
+          aria-label={editorial.expand}
+          aria-haspopup="dialog"
+          onClick={() => dialogRef.current?.showModal()}
+          className="group relative mx-auto w-full max-w-[800px] cursor-zoom-in overflow-hidden rounded-[32px] sm:rounded-[48px] shadow-2xl"
         >
-          {copy.editorial.marquee}
-          {copy.editorial.marquee}
+          <img
+            ref={photoRef}
+            src={crewPhoto}
+            alt={about.crewCaption}
+            width={1080}
+            height={1440}
+            loading="lazy"
+            className="block w-full h-auto aspect-square sm:aspect-[4/3] object-cover object-[50%_30%]"
+          />
+          <span className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 grid size-11 place-items-center rounded-full border border-white/30 bg-[#0B0712]/75 text-white transition-colors group-hover:bg-[#B42254]">
+            <Maximize2 className="size-4" aria-hidden="true" />
+          </span>
+        </button>
+
+        <div className="mx-auto w-full max-w-[800px]">
+          <p className="flex items-center gap-2 font-label text-xs font-semibold uppercase tracking-[0.18em] text-[#F59342]">
+            <span className="size-2 rounded-full bg-[#F04D82]" aria-hidden="true" />
+            {editorial.eyebrow}
+          </p>
+          <h2 id="team-heading" className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[1.04] tracking-[-0.04em]">
+            {editorial.titleLead}{' '}
+            <span className="p2k-gradient-text block w-fit -mx-[0.1em] px-[0.1em] pb-[0.15em] font-editorial text-[1.12em] font-normal italic tracking-normal">
+              {editorial.titleAccent}
+            </span>
+          </h2>
+          <div className="mt-4 max-w-lg space-y-4 text-base leading-relaxed text-[#D7D0E4] sm:text-lg">
+            <p>{editorial.intro}</p>
+            <p>{editorial.statement}</p>
+          </div>
         </div>
       </div>
 
-      {/* Bottom-Left Editorial Manifesto Block */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#F59342]">
-            <span className="w-6 h-[1.5px] bg-[#F59342]" />
-            <span>{copy.editorial.eyebrow}</span>
-          </p>
-          <blockquote className="mt-3 sm:mt-4 font-editorial italic text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.15] text-white drop-shadow">
-            “{copy.editorial.statement}”
-          </blockquote>
-          <p className="mt-4 font-mono text-xs text-[#D7D0E4]">
-            {copy.editorial.footnote}
-          </p>
-        </div>
-      </div>
+      <dialog
+        ref={dialogRef}
+        aria-label={about.crewCaption}
+        className="fixed inset-0 m-auto max-h-[92dvh] max-w-[94vw] overflow-hidden rounded-3xl bg-transparent backdrop:bg-black/90"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button
+          type="button"
+          aria-label={portfolio.closeModal}
+          onClick={() => dialogRef.current?.close()}
+          className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-[#0B0712]/80 text-white hover:bg-[#B42254]"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </button>
+        <img src={crewPhoto} alt={about.crewCaption} width={1080} height={1440} loading="lazy" className="w-auto max-h-[92dvh] object-contain" />
+      </dialog>
     </section>
   );
-};
+}

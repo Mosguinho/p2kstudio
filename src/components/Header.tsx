@@ -22,9 +22,9 @@ interface HeaderProps {
 }
 
 const LOCALES: { code: Locale; label: string; title: string }[] = [
-  { code: 'pt', label: 'PT', title: 'PT — Português (Brasil)' },
-  { code: 'en', label: 'EN', title: 'EN — English' },
-  { code: 'es', label: 'ES', title: 'ES — Español' },
+  { code: 'pt', label: 'PT', title: 'Português (Brasil)' },
+  { code: 'en', label: 'EN', title: 'English' },
+  { code: 'es', label: 'ES', title: 'Español' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'servicos', matchIds: ['servicos'], label: copy.nav.services },
     { id: 'diferenciais', matchIds: ['diferenciais'], label: copy.nav.differentials },
     { id: 'provas', matchIds: ['provas'], label: copy.nav.proofs },
-    { id: 'sobre', matchIds: ['sobre'], label: copy.nav.about },
+    { id: 'sobre', matchIds: ['equipe', 'sobre'], label: copy.nav.about },
     { id: 'faq', matchIds: ['faq'], label: copy.nav.faq },
     { id: 'contato', matchIds: ['contato'], label: copy.nav.contact },
   ];
@@ -121,11 +121,11 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 drop-shadow-[0_4px_14px_rgba(240,77,130,0.28)]"
             />
             <span className="flex flex-col leading-none text-left">
-              <span className="text-[16px] sm:text-[19px] tracking-tight text-[#FAF8FC] whitespace-nowrap">
+              <span className="font-brand text-[16px] sm:text-[19px] tracking-tight text-[#FAF8FC] whitespace-nowrap">
                 <strong className="font-extrabold italic tracking-[-0.04em]">p2k</strong>
                 <span className="font-medium tracking-[-0.01em]">Studio</span>
               </span>
-              <span className="hidden sm:block mt-1 text-[9.5px] font-mono uppercase tracking-[0.18em] text-[#C4BCD2] whitespace-nowrap">
+              <span className="hidden sm:block mt-1 text-[9.5px] font-label uppercase tracking-[0.18em] text-[#C4BCD2] whitespace-nowrap">
                 ORLANDO · FL
               </span>
             </span>
@@ -168,12 +168,12 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={cycleLocale}
               title={
                 locale === 'pt'
-                  ? 'PT — Trocar idioma (PT / EN / ES)'
+                  ? 'Trocar idioma (PT / EN / ES)'
                   : locale === 'en'
-                    ? 'EN — Switch language (PT / EN / ES)'
-                    : 'ES — Cambiar idioma (PT / EN / ES)'
+                    ? 'Switch language (PT / EN / ES)'
+                    : 'Cambiar idioma (PT / EN / ES)'
               }
-              className="min-[480px]:hidden inline-flex items-center justify-center min-w-[40px] h-10 px-2.5 rounded-full bg-white/[0.08] border border-white/16 text-[11px] font-mono font-semibold text-[#FAF8FC] uppercase cursor-pointer"
+              className="min-[480px]:hidden inline-flex items-center justify-center min-w-[40px] h-10 px-2.5 rounded-full bg-white/[0.08] border border-white/16 text-[11px] font-label font-semibold text-[#FAF8FC] uppercase cursor-pointer"
             >
               {locale.toUpperCase()}
             </button>
@@ -193,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => onChangeLocale(item.code)}
                     aria-pressed={active}
                     title={item.title}
-                    className={`min-w-[30px] sm:min-w-[34px] h-[30px] px-2 rounded-full text-[11px] font-mono font-medium tracking-wider transition-all cursor-pointer ${
+                    className={`min-w-[30px] sm:min-w-[34px] h-[30px] px-2 rounded-full text-[11px] font-label font-medium tracking-wider transition-all cursor-pointer ${
                       active
                         ? 'bg-[#FAF8FC] text-[#120B1E] shadow-sm'
                         : 'text-[#C4BCD2] hover:text-white'
@@ -226,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden md:inline">{copy.selectionPill}</span>
               <span className="sr-only md:hidden">{copy.selectionPill}</span>
               {selectionCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[19px] h-[19px] px-1 rounded-full text-[10.5px] font-bold bg-[#F04D82] text-white">
+                <span className="inline-flex items-center justify-center min-w-[19px] h-[19px] px-1 rounded-full metric text-[10.5px] font-bold bg-[#F04D82] text-white">
                   {selectionCount}
                 </span>
               )}
@@ -284,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex items-center justify-between pb-5 border-b border-white/10">
                 <span className="inline-flex items-center gap-2.5">
                   <P2kBadgeMark size={36} />
-                  <span className="text-[19px] tracking-tight text-white">
+                  <span className="font-brand text-[19px] tracking-tight text-white">
                     <strong className="font-extrabold italic">p2k</strong>
                     <span className="font-medium">Studio</span>
                   </span>
@@ -302,7 +302,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Full Language Switcher Inside Drawer (Great for 320px/360px users) */}
               <div className="mt-4 flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C4BCD2]">
+                <span className="font-label text-[11px] uppercase tracking-[0.14em] text-[#C4BCD2]">
                   {locale === 'en' ? 'Language' : locale === 'es' ? 'Idioma' : 'Idioma'}
                 </span>
                 <div className="flex items-center rounded-full bg-white/[0.08] border border-white/12 p-0.5">
@@ -315,7 +315,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onClick={() => onChangeLocale(item.code)}
                         aria-pressed={active}
                         title={item.title}
-                        className={`min-w-[38px] h-9 px-2.5 rounded-full text-xs font-mono font-medium transition-all cursor-pointer ${
+                        className={`min-w-[38px] h-9 px-2.5 rounded-full text-xs font-label font-medium transition-all cursor-pointer ${
                           active
                             ? 'bg-[#FAF8FC] text-[#120B1E]'
                             : 'text-[#C4BCD2] hover:text-white'
@@ -354,7 +354,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Sparkles className="w-4 h-4 text-[#F59342]" aria-hidden="true" />
                 <span>
-                  {copy.selectionPill} ({selectionCount})
+                  {copy.selectionPill} (<span className="metric">{selectionCount}</span>)
                 </span>
               </button>
               <a
@@ -366,7 +366,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>{copy.about.talkWhatsApp}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <div className="pt-2 flex items-center justify-between text-xs text-[#C4BCD2] font-mono">
+              <div className="pt-2 flex items-center justify-between text-xs text-[#C4BCD2] font-label">
                 <a
                   href={BRAND_CONTACT.instagramUrl}
                   target="_blank"

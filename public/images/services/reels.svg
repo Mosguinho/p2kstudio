@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <radialGradient id="sky" cy=".4" r=".6">
+      <stop stop-color="#c747fa"/><stop offset=".6" stop-color="#6420a0"/><stop offset="1" stop-color="#180d2d"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#cd9efa"/><stop offset=".32" stop-color="#402163"/>
+      <stop offset=".64" stop-color="#321749"/><stop offset="1" stop-color="#ff9e68"/>
+    </linearGradient>
+    <linearGradient id="blade" x2=".7" y2=".2">
+      <stop stop-color="#f481e7"/><stop offset=".32" stop-color="#8934d6"/><stop offset="1" stop-color="#191237"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".3" cy=".25" r=".75">
+      <stop stop-color="#352599"/><stop offset=".66" stop-color="#09051a"/><stop offset="1" stop-color="#451952"/>
+    </radialGradient>
+    <path id="bladeShape" fill="url(#blade)" d="M-70-40.4A81 81 0 0 1 0-81L47-2 21-36H-21L-42 0Z"/>
+    <path id="tick" d="M0-109v10"/>
+    <circle id="bokeh" r="46" fill="#ffa7df" opacity=".1"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v300H0z"/>
+  <use href="#bokeh" x="58" y="189"/><use href="#bokeh" x="12" y="222"/>
+  <use href="#bokeh" x="424" y="87"/><use href="#bokeh" x="468" y="58"/>
+  <g transform="translate(240 157) rotate(-20)">
+    <circle r="123" fill="#120a23" stroke="url(#rim)" stroke-width="5"/>
+    <circle r="115" stroke="#a37ac5" stroke-opacity=".6"/>
+    <circle r="106" stroke="#d8b8ff" stroke-dasharray="1 4.55" stroke-width="6"/>
+    <g stroke="#fff" stroke-width="2">
+      <use href="#tick"/><use href="#tick" transform="rotate(45)"/><use href="#tick" transform="rotate(90)"/>
+      <use href="#tick" transform="rotate(135)"/><use href="#tick" transform="rotate(180)"/>
+      <use href="#tick" transform="rotate(225)"/><use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(315)"/>
+    </g>
+    <circle r="93" fill="#261340" stroke="url(#rim)" stroke-width="3"/>
+    <circle r="85" fill="url(#glass)" stroke="#140d2f" stroke-width="5"/>
+    <use href="#bladeShape"/><use href="#bladeShape" transform="rotate(60)"/>
+    <use href="#bladeShape" transform="rotate(120)"/><use href="#bladeShape" transform="rotate(180)"/>
+    <use href="#bladeShape" transform="rotate(240)"/><use href="#bladeShape" transform="rotate(300)"/>
+    <circle r="35" fill="url(#glass)" stroke="#f8acfc" stroke-opacity=".4"/>
+    <ellipse cx="-25" cy="-49" rx="32" ry="10" transform="rotate(-18 -25 -49)" fill="#fff" opacity=".23"/>
+    <circle cx="19" cy="15" r="8" fill="#fc559b" opacity=".35"/>
+    <circle cx="-12" cy="-15" r="5" fill="#fff" opacity=".7"/>
+    <path d="M0-121v15" stroke="#ff5171" stroke-width="5"/>
+  </g>
+</svg>

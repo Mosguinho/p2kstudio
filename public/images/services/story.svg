@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <radialGradient id="sky" cx="35%" cy="95%" r="92%">
+      <stop stop-color="#fa773e"/><stop offset=".4" stop-color="#b11c60"/>
+      <stop offset=".76" stop-color="#48103f"/><stop offset="1" stop-color="#130b20"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".85" y2="1">
+      <stop stop-color="#ffae7c"/><stop offset=".28" stop-color="#fff3e6"/>
+      <stop offset=".51" stop-color="#902272"/><stop offset=".9" stop-color="#ff5793"/>
+    </linearGradient>
+    <linearGradient id="screen" x2=".4" y2="1">
+      <stop stop-color="#230f36"/><stop offset=".48" stop-color="#ab1853"/>
+      <stop offset=".8" stop-color="#ff7c42"/><stop offset="1" stop-color="#f9cf88"/>
+    </linearGradient>
+    <path id="wave" d="M-54 206C106 202 170 55 286 122S414 262 554 16"/>
+    <clipPath id="glass"><rect x="-60" y="-115" width="120" height="230" rx="18"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v300H0z"/>
+  <g stroke="#ffac96" opacity=".45">
+    <use href="#wave" y="-24"/><use href="#wave" y="-16"/><use href="#wave" y="-8"/>
+    <use href="#wave"/><use href="#wave" y="8"/><use href="#wave" y="16"/><use href="#wave" y="24"/>
+  </g>
+  <g transform="translate(246 158) rotate(14)">
+    <rect x="-73" y="-121" width="134" height="247" rx="26" fill="#370c31" stroke="#ff92a7"/>
+    <rect x="-67" y="-122" width="134" height="246" rx="25" fill="#160a20" stroke="url(#edge)" stroke-width="3"/>
+    <g clip-path="url(#glass)">
+      <path fill="url(#screen)" d="M-60-115H60v230H-60z"/>
+      <circle cx="32" cy="43" r="46" fill="#ffca82"/>
+      <path fill="#ed5051" d="M-60 11Q0-13 60 78V115H-60Z"/>
+      <path fill="#a92561" d="M-60 91Q12 44 60 29V115H-60Z"/>
+      <path fill="#47143f" d="M-60 57Q20 78 60 109V115H-60Z"/>
+      <path stroke="white" stroke-width="2" d="M-48-45v-13h13m70 0h13v13m0 80v13H35m-70 0h-13V35"/>
+      <rect x="-18" y="-109" width="36" height="8" rx="4" fill="#150820"/>
+      <circle cy="82" r="18" stroke="white" stroke-width="2"/>
+      <circle cy="82" r="14" fill="#ff3464"/>
+    </g>
+  </g>
+  <g transform="translate(302 92)">
+    <rect width="86" height="34" rx="17" fill="#270c2c" stroke="#ffb1bf"/>
+    <circle cx="19" cy="17" r="6" fill="#ff3156"/>
+    <path stroke="#fff" stroke-width="2.5" d="M35 23V11h6a3 3 0 0 1 0 6h-6m5 0 5 6m14-12h-8v12h8m-8-6h7m16-4c-2-4-10-3-10 4s8 8 10 4"/>
+  </g>
+</svg>

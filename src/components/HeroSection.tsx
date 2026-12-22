@@ -72,19 +72,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Editorial Column: Promise, Value & Primary CTA */}
           <div className="lg:col-span-6 order-2 lg:order-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/14 text-[#FAF8FC] text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.14em]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/14 text-[#FAF8FC] text-[10.5px] sm:text-xs font-label uppercase tracking-[0.14em]">
               <span className="w-2 h-2 rounded-full bg-[#F04D82] animate-rec-dot shrink-0" />
               <span>{copy.hero.badge}</span>
             </div>
 
-            <h1 className="mt-4 sm:mt-6 font-display font-extrabold text-[clamp(2rem,8.5vw,4rem)] leading-[1.02] tracking-[-0.03em] text-[#FAF8FC]">
+            <h1 className="mt-4 sm:mt-6 font-display font-extrabold text-[clamp(2.5rem,10vw,4.5rem)] leading-[1.02] tracking-[-0.04em] text-[#FAF8FC]">
               <span className="block">{copy.hero.h1Line1}</span>
-              <span className="block font-editorial italic font-normal text-[clamp(2.35rem,9.8vw,4.75rem)] leading-[1.03] p2k-gradient-text pr-1">
+              <span className="block font-editorial italic font-normal text-[clamp(2.35rem,9.8vw,4.75rem)] leading-[1.1] tracking-normal p2k-gradient-text px-[0.12em] -mx-[0.12em] pb-[0.15em] -mb-[0.15em]">
                 {copy.hero.h1Line2}
               </span>
             </h1>
 
-            <p className="mt-4 sm:mt-5 max-w-xl mx-auto lg:mx-0 text-[14.5px] sm:text-[17px] leading-relaxed text-[#D7D0E4]">
+            <p className="mt-4 sm:mt-5 max-w-xl mx-auto lg:mx-0 text-[15px] sm:text-[17px] leading-relaxed text-[#D7D0E4]">
               {copy.hero.subtitle}
             </p>
 
@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Verified Trust Row (Strictly Real Data) */}
             <div className="mt-7 pt-5 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg mx-auto lg:mx-0 text-left">
               <div>
-                <p className="font-display font-bold text-base sm:text-2xl text-[#F5A623]">
+                <p className="metric font-bold text-lg sm:text-[26px] text-[#F5A623]">
                   {locale === 'en' ? '124.9k' : '124,9k'}
                 </p>
                 <p className="text-[11px] sm:text-xs text-[#C4BCD2] leading-snug">
@@ -122,7 +122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div>
-                <p className="font-display font-bold text-base sm:text-2xl text-[#FAF8FC]">
+                <p className="metric font-bold text-lg sm:text-[26px] text-[#FAF8FC]">
                   PT·EN·ES
                 </p>
                 <p className="text-[11px] sm:text-xs text-[#C4BCD2] leading-snug">
@@ -134,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div>
-                <p className="font-display font-bold text-base sm:text-2xl text-[#F04D82]">
+                <p className="metric font-bold text-lg sm:text-[26px] text-[#F04D82]">
                   NASA
                 </p>
                 <p className="text-[11px] sm:text-xs text-[#C4BCD2] leading-snug">
@@ -150,14 +150,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Right / Top-Mobile Column: Célia Cakes Circular Medallion + Unobstructed Rotating SVG Arc + Clean Craft Chips */}
           <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
-            {/* Floating Craft Strip (Above Circle on Desktop — Zero Collision with Curved Typography!) */}
+            {/* Floating Craft Strip (Above Circle on Desktop, Zero Collision with Curved Typography!) */}
             <div className="hidden lg:flex items-center justify-between w-full max-w-[460px] mb-2 px-1">
               <div
                 aria-hidden="true"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#140E20]/90 backdrop-blur-md border border-white/14 shadow-lg animate-float-a"
               >
                 <Radio className="w-3.5 h-3.5 text-[#F04D82]" />
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white font-semibold">
+                <span className="font-label text-[10.5px] uppercase tracking-[0.14em] text-white font-semibold">
                   {scene.floatMetricTop[locale]}
                 </span>
               </div>
@@ -167,7 +167,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#140E20]/90 backdrop-blur-md border border-white/14 shadow-lg animate-float-b"
               >
                 <Award className="w-3.5 h-3.5 text-[#F5A623]" />
-                <span className="font-mono text-[10.5px] text-[#FAF8FC] font-medium">
+                <span className="font-label text-[10.5px] text-[#FAF8FC] font-medium">
                   {scene.floatMetricBottom[locale]}
                 </span>
               </div>
@@ -178,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              {/* Curved Rotating Typography Ring — 100% Unobstructed Around Full Circumference */}
+              {/* Curved Rotating Typography Ring, 100% Unobstructed Around Full Circumference */}
               <svg
                 viewBox="0 0 460 460"
                 className={`pointer-events-none absolute inset-0 w-full h-full animate-spin-ring ${
@@ -206,7 +206,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   fontSize="13"
                   fontWeight="600"
                   letterSpacing="4.5"
-                  fontFamily="'JetBrains Mono', monospace"
+                  className="font-label"
                 >
                   <textPath href="#heroArcPath" startOffset="0%">
                     {scene.arcText[locale]}
@@ -214,7 +214,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </text>
               </svg>
 
-              {/* Circular Protagonist Photograph Frame (Pure Uncluttered Photography — Zero Clipped Text!) */}
+              {/* Circular Protagonist Photograph Frame (Pure Uncluttered Photography, Zero Clipped Text!) */}
               <button
                 type="button"
                 onClick={() => onInspectScene(scene.portfolioId)}
@@ -223,7 +223,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="relative block w-full h-full rounded-full overflow-hidden bg-[#140E20]">
                   <img
                     src={scene.image}
-                    alt={`${scene.label[locale]} — P2K Studio (${scene.location})`}
+                    alt={`${scene.label[locale]}, P2K Studio (${scene.location})`}
                     width={720}
                     height={1280}
                     fetchPriority="high"
@@ -235,7 +235,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="absolute inset-0 bg-gradient-to-t from-[#0B0712]/70 via-transparent to-[#0B0712]/20"
                   />
                   {/* Centered compact inspect pill cleanly inside safe central chord */}
-                  <span className="absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B0712]/80 backdrop-blur-sm border border-white/20 text-[11px] font-mono text-white whitespace-nowrap shadow-md">
+                  <span className="absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B0712]/80 backdrop-blur-sm border border-white/20 text-[11px] font-label text-white whitespace-nowrap shadow-md">
                     <Eye className="w-3.5 h-3.5 text-[#F59342]" aria-hidden="true" />
                     <span>
                       {locale === 'en'
@@ -255,13 +255,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <p className="font-editorial italic text-[19px] sm:text-[22px] leading-snug text-[#FAF8FC]">
                   “{scene.captionLine[locale]}”
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] font-mono text-[#C4BCD2]">
+                <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] font-label text-[#C4BCD2]">
                   <span className="text-white font-medium">{scene.label[locale]}</span>
                   <span className="inline-flex items-center gap-1 whitespace-nowrap">
                     <MapPin className="w-3 h-3 text-[#F59342]" aria-hidden="true" />
                     <span>{scene.location}</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-white/[0.08] text-[#F5A623] font-semibold whitespace-nowrap">
+                  <span className="metric px-2 py-0.5 rounded-full bg-white/[0.08] text-[#F5A623] font-semibold whitespace-nowrap">
                     0{activeIndex + 1}/0{total}
                   </span>
                 </div>

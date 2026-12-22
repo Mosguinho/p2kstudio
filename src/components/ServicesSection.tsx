@@ -48,7 +48,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </div>
 
         {/* 3-Column Staggered Pedestal Grid (items-start prevents blank void inside collapsed sibling cards!) */}
-        <div className="mt-12 lg:mt-20 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-start">
+        <div className="mt-12 lg:mt-20 mx-auto max-w-lg lg:max-w-none grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-start">
           {SERVICES.map((svc: ServiceOption) => {
             const isSelected = selectedServices.includes(svc.id);
             const isExpanded = expandedId === svc.id;
@@ -66,23 +66,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 } ${isCenterFeatured ? 'lg:-translate-y-6' : ''}`}
               >
                 {/* Top Visual Frame */}
-                <div className="relative h-56 sm:h-64 overflow-hidden bg-[#140E20]">
+                <div className="relative aspect-[8/5] min-h-52 overflow-hidden bg-[#140E20]">
                   <img
                     src={svc.image}
-                    alt={svc.title[locale]}
+                    alt=""
                     loading="lazy"
-                    width={640}
-                    height={480}
+                    width={480}
+                    height={300}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    style={{ objectPosition: svc.objectPosition }}
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#120B1E]/85 via-[#120B1E]/25 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#120B1E]/90 via-transparent to-transparent"
                   />
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-mono uppercase tracking-[0.14em] ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-label uppercase tracking-[0.14em] ${
                         isCenterFeatured
                           ? 'p2k-gradient-ring text-white font-semibold shadow-md'
                           : 'bg-[#0B0712]/75 backdrop-blur-sm text-white border border-white/15'
@@ -100,7 +99,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     )}
                   </div>
 
-                  <p className="absolute bottom-3.5 left-4 right-4 text-[11px] font-mono uppercase tracking-[0.12em] text-[#F5A623]">
+                  <p className="absolute bottom-3.5 left-4 right-4 text-[11px] font-label uppercase tracking-[0.12em] text-[#F5A623]">
                     {svc.quoteLabel[locale]}
                   </p>
                 </div>
@@ -122,7 +121,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         onClick={() => toggleExpand(svc.id)}
                         aria-expanded={isExpanded}
                         aria-controls={`scope-${svc.id}`}
-                        className="w-full min-h-[40px] flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] hover:text-[#B42254] transition-colors cursor-pointer"
+                        className="w-full min-h-[40px] flex items-center justify-between text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] hover:text-[#B42254] transition-colors cursor-pointer"
                       >
                         <span>{copy.services.viewScope}</span>
                         {isExpanded ? (
@@ -199,7 +198,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           >
             <span>{copy.services.proceedToQuote}</span>
             {selectedServices.length > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-[#F04D82] text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-[#F04D82] text-white text-xs metric font-bold">
                 {selectedServices.length}
               </span>
             )}

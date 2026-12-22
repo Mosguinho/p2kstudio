@@ -21,6 +21,7 @@ import { buildDirectWhatsAppUrl } from './utils/whatsapp';
 const SECTION_IDS = [
   'inicio',
   'vitrine',
+  'equipe',
   'servicos',
   'diferenciais',
   'portfolio',
@@ -206,7 +207,7 @@ export function App() {
           }}
         />
 
-        {/* 4. Immersive Editorial Parallax Strip (GSAP ScrollTrigger) */}
+        {/* 4. P2K crew at the ON TV USA mobile studio */}
         <EditorialStrip locale={locale} />
 
         {/* 5. Staggered Curated Services Selection (Célia Cakes Pedestal Geometry) */}
@@ -240,7 +241,7 @@ export function App() {
           }}
         />
 
-        {/* 9. Circular Social Mosaic & Founders Story (Pam, Yasser & Crew) */}
+        {/* 9. Founders & Behind the Scenes */}
         <AboutMosaicSection locale={locale} />
 
         {/* 10. Accessible Frequently Asked Questions */}
@@ -296,7 +297,7 @@ export function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp P2K Studio +1 (407) 300-9010"
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-13 h-13 rounded-full p2k-gradient-ring text-white shadow-[0_12px_32px_rgba(240,77,130,0.45)] hover:scale-105 transition-transform"
+        className={`fixed bottom-5 right-5 z-30 ${activeSection === 'inicio' || activeSection === 'equipe' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center w-13 h-13 rounded-full p2k-gradient-ring text-white shadow-[0_12px_32px_rgba(240,77,130,0.45)] hover:scale-105 transition-transform`}
       >
         <MessageCircle className="w-6 h-6" />
       </a>
@@ -316,7 +317,7 @@ export function App() {
               setToastMsg(null);
               scrollToContact();
             }}
-            className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#F59342] hover:underline cursor-pointer"
+            className="shrink-0 font-label text-[11px] uppercase tracking-wider text-[#F59342] hover:underline cursor-pointer"
           >
             {copy.nav.contact} →
           </button>

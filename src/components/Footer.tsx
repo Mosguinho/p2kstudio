@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
                 <a
                   key={l.href}
                   href={l.href}
-                  className="py-2 text-xs font-mono uppercase tracking-[0.14em] text-[#4E465E] hover:text-[#B42254] transition-colors"
+                  className="py-2 text-xs font-label uppercase tracking-[0.14em] text-[#4E465E] hover:text-[#B42254] transition-colors"
                 >
                   {l.label}
                 </a>
@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
                 className="min-h-[44px] px-4 py-2 rounded-full bg-[#120B1E] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#25173D] transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#F59342]" />
-                <span>{BRAND_CONTACT.whatsappDisplay}</span>
+                <span className="font-label">{BRAND_CONTACT.whatsappDisplay}</span>
               </a>
             </div>
           </div>
@@ -106,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
 
           <a
             href="#inicio"
-            className="min-h-[44px] px-4 py-2 rounded-full border border-[#120B1E]/18 bg-white text-[#120B1E] text-xs font-mono uppercase tracking-[0.14em] inline-flex items-center gap-2 hover:border-[#B42254] hover:text-[#B42254] transition-colors"
+            className="min-h-[44px] px-4 py-2 rounded-full border border-[#120B1E]/18 bg-white text-[#120B1E] text-xs font-label uppercase tracking-[0.14em] inline-flex items-center gap-2 hover:border-[#B42254] hover:text-[#B42254] transition-colors"
           >
             <span>{copy.footer.backToTop}</span>
             <ArrowUp className="w-3.5 h-3.5" />

@@ -117,7 +117,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
             <div className="mt-6 space-y-6">
               {form.selectedServices.length > 0 && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B42254] font-semibold mb-3">
+                  <h3 className="font-label text-[11px] uppercase tracking-[0.16em] text-[#B42254] font-semibold mb-3">
                     {copy.drawer.servicesSection}
                   </h3>
                   <ul className="space-y-2.5">
@@ -133,7 +133,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
                             <p className="font-display font-bold text-sm text-[#120B1E]">
                               {svc.title[locale]}
                             </p>
-                            <p className="text-[11px] font-mono text-[#4E465E]">
+                            <p className="text-[11px] font-label text-[#4E465E]">
                               {svc.quoteLabel[locale]}
                             </p>
                           </div>
@@ -154,7 +154,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
 
               {form.referenceTitle.trim() && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B42254] font-semibold mb-3">
+                  <h3 className="font-label text-[11px] uppercase tracking-[0.16em] text-[#B42254] font-semibold mb-3">
                     {copy.drawer.referenceSection}
                   </h3>
                   <div className="rounded-2xl bg-white border border-[#120B1E]/10 p-4 flex items-start justify-between gap-3">
@@ -167,7 +167,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
                           href={form.referenceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1 text-[11px] font-mono text-[#B42254] hover:underline break-all"
+                          className="mt-1 inline-flex items-center gap-1 text-[11px] font-label text-[#B42254] hover:underline break-all"
                         >
                           <span>{postLinkLabel}</span>
                           <ExternalLink className="w-3 h-3 shrink-0" />
@@ -213,7 +213,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
             <button
               type="button"
               onClick={onClearAll}
-              className="w-full min-h-[40px] text-xs font-mono uppercase tracking-[0.14em] text-[#4E465E] hover:text-[#B42254] transition-colors cursor-pointer"
+              className="w-full min-h-[40px] text-xs font-label uppercase tracking-[0.14em] text-[#4E465E] hover:text-[#B42254] transition-colors cursor-pointer"
             >
               {copy.drawer.clearAll}
             </button>

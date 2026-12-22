@@ -32,7 +32,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = ({
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#F59342]">
+            <p className="font-label text-xs uppercase tracking-[0.22em] text-[#F59342]">
               {copy.differentials.eyebrow}
             </p>
             <h2 className="mt-3 font-display font-extrabold text-[clamp(1.6rem,5.2vw,2.85rem)] leading-[1.08] tracking-[-0.02em] text-[#FAF8FC] break-words">
@@ -59,7 +59,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = ({
                     <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/12 text-[#F59342] group-hover:scale-105 transition-transform">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="font-mono text-2xl sm:text-3xl font-bold text-white/18 group-hover:text-[#F04D82]/60 transition-colors">
+                    <span className="metric text-3xl sm:text-4xl font-bold text-white/50 group-hover:text-[#F04D82] transition-colors">
                       {item.number}
                     </span>
                   </div>
@@ -73,7 +73,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = ({
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/10">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5A623]">
+                  <span className="inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.16em] text-[#F5A623]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F04D82]" />
                     {item.highlight[locale]}
                   </span>

@@ -1,6 +1,7 @@
 export type Locale = 'pt' | 'en' | 'es';
 
-export type PortfolioCategory =
+export type PortfolioFilter =
+  | 'featured'
   | 'all'
   | 'events'
   | 'brands'
@@ -33,7 +34,7 @@ export interface HeroScene {
 export interface PortfolioItem {
   id: string;
   title: LocalizedText;
-  category: Exclude<PortfolioCategory, 'all'>;
+  category: Exclude<PortfolioFilter, 'all' | 'featured'>;
   categoryLabel: LocalizedText;
   client: LocalizedText;
   location: string;
@@ -43,7 +44,7 @@ export interface PortfolioItem {
   description: LocalizedText;
   deliverables: LocalizedText;
   instagramUrl: string;
-  featuredInMarquee?: boolean;
+  featuredIn?: 'marquee' | 'portfolio';
 }
 
 export interface ServiceOption {
@@ -59,7 +60,6 @@ export interface ServiceOption {
   };
   idealFor: LocalizedText;
   image: string;
-  objectPosition: string;
   featured?: boolean;
   quoteLabel: LocalizedText;
 }

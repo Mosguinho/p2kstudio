@@ -40,10 +40,10 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
 
   const caseImgAlt =
     locale === 'en'
-      ? 'Official case study cover for Festival da Costela ON TV USA — 124,936 organic views'
+      ? 'Official case study cover for Festival da Costela ON TV USA, 124,936 organic views'
       : locale === 'es'
-        ? 'Portada oficial del caso Festival da Costela ON TV USA — 124.936 vistas 100% orgánicas'
-        : 'Capa oficial do case Festival da Costela ON TV USA — 124.936 visualizações 100% orgânico';
+        ? 'Portada oficial del caso Festival da Costela ON TV USA, 124.936 vistas 100% orgánicas'
+        : 'Capa oficial do case Festival da Costela ON TV USA, 124.936 visualizações 100% orgânico';
 
   return (
     <section
@@ -59,7 +59,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#F04D82]">
+          <p className="font-label text-xs uppercase tracking-[0.22em] text-[#F04D82]">
             {copy.proofs.eyebrow}
           </p>
           <h2 className="mt-2 font-display font-extrabold text-[clamp(1.65rem,6.4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-white break-words">
@@ -79,7 +79,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Case Details & Exact Metrics */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F04D82] text-white text-[11px] font-mono font-semibold uppercase tracking-[0.14em]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F04D82] text-white text-[11px] font-label font-semibold uppercase tracking-[0.14em]">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>{copy.proofs.caseTag}</span>
               </span>
@@ -88,14 +88,14 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
                 {copy.proofs.caseHeadline}
               </h3>
 
-              {/* 4 Real Metrics — 1 col on ultra-narrow (<420px) and compact tabular numerals prevent any overflow */}
+              {/* 4 Real Metrics, 1 col on ultra-narrow (<420px) and compact tabular numerals prevent any overflow */}
               <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:gap-4">
                 {VERIFIED_CASE_STUDY.metrics.map((m, idx) => (
                   <div
                     key={idx}
                     className="rounded-2xl bg-[#0D0816] border border-white/10 p-4 sm:p-5 min-w-0 overflow-hidden"
                   >
-                    <p className="font-sans font-extrabold tracking-tight text-[clamp(1.5rem,5.5vw,2.25rem)] leading-none text-[#F5A623] tabular-nums">
+                    <p className="metric font-bold text-[clamp(1.5rem,5.5vw,2.25rem)] leading-none text-[#F5A623]">
                       {formatMetric(m.value)}
                     </p>
                     <p className="mt-2 text-xs sm:text-[13px] text-[#D7D0E4] leading-snug">
@@ -108,7 +108,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
               {/* Champion Interview Reel Highlight */}
               <div className="rounded-2xl bg-white/[0.04] border border-[#F04D82]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="font-display font-extrabold text-xl sm:text-2xl text-[#F04D82]">
+                  <span className="metric font-bold text-xl sm:text-2xl text-[#F04D82]">
                     {formatMetric(VERIFIED_CASE_STUDY.championReel.views)}
                   </span>{' '}
                   <span className="text-xs sm:text-sm text-[#FAF8FC]">
@@ -126,10 +126,6 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-
-              <blockquote className="font-editorial italic text-[20px] sm:text-[23px] text-[#E6E0F0] border-l-2 border-[#F59342] pl-4">
-                {copy.proofs.caseQuote}
-              </blockquote>
             </div>
 
             {/* Official Instagram Case Study Slide 1 Graphic (Expand CTA Placed Below so Footer Text Stays 100% Unobstructed) */}
@@ -151,7 +147,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
               <button
                 type="button"
                 onClick={onExpandCaseImage}
-                className="min-h-[42px] px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-mono border border-white/15 inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-label border border-white/15 inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-[#F59342]" aria-hidden="true" />
                 <span>{copy.proofs.expandProof}</span>
@@ -169,7 +165,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
             className="group rounded-[28px] bg-[#160F24] border border-white/12 p-6 sm:p-7 flex items-center justify-between gap-4 hover:border-[#F59342]/60 transition-colors"
           >
             <div>
-              <p className="font-display font-extrabold text-[36px] sm:text-[44px] leading-none p2k-gradient-text">
+              <p className="metric font-bold text-[36px] sm:text-[44px] leading-none p2k-gradient-text">
                 247K+
               </p>
               <p className="mt-2 text-sm text-[#D7D0E4]">
@@ -226,7 +222,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
                 className="rounded-2xl bg-[#160F24] border border-white/10 p-5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1.5 text-sm font-mono font-semibold text-white">
+                  <div className="flex items-center gap-1.5 text-sm font-label font-semibold text-white">
                     <span>{c.handle}</span>
                     {c.verified && (
                       <BadgeCheck
@@ -248,7 +244,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
                     href={c.postUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-mono text-[#F59342] hover:text-[#F04D82] transition-colors"
+                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-label text-[#F59342] hover:text-[#F04D82] transition-colors"
                   >
                     <span>{copy.proofs.verifyComment}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -261,7 +257,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
 
         {/* Verified Brands & Events Covered */}
         <div className="mt-14 pt-10 border-t border-white/10 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C4BCD2]">
+          <p className="font-label text-[11px] uppercase tracking-[0.2em] text-[#C4BCD2]">
             {copy.proofs.brandsLabel}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">

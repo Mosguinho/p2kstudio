@@ -61,7 +61,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
       {showCaseProof && !item ? (
         <div className="relative z-10 max-w-xl w-full rounded-[28px] bg-[#160F24] border border-white/15 overflow-hidden shadow-2xl p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
           <div className="flex items-center justify-between gap-3 pb-4">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F04D82]">
+            <span className="font-label text-xs uppercase tracking-[0.14em] text-[#F04D82]">
               {copy.proofs.caseTag}
             </span>
             <button
@@ -76,7 +76,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
           </div>
           <img
             src={VERIFIED_CASE_STUDY.image}
-            alt="Case oficial Festival da Costela ON TV USA — 124.936 visualizações 100% orgânico"
+            alt="Case oficial Festival da Costela ON TV USA, 124.936 visualizações 100% orgânico"
             className="w-full h-auto rounded-2xl border border-white/10"
           />
           <div className="mt-4 flex justify-end">
@@ -109,7 +109,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
           <div className="md:col-span-6 bg-[#0E0918] flex items-center justify-center max-h-[46vh] md:max-h-[84vh]">
             <img
               src={item.image}
-              alt={`${item.title[locale]} — ${item.client[locale]}`}
+              alt={`${item.title[locale]}, ${item.client[locale]}`}
               className="w-full h-full object-contain md:object-cover"
               style={{ objectPosition: item.objectPosition }}
             />
@@ -118,7 +118,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
           {/* Right Credits, Description, Original Link & Quote Selection */}
           <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F3EFF7] text-[#B42254] text-[11px] font-mono uppercase tracking-[0.14em] font-semibold">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F3EFF7] text-[#B42254] text-[11px] font-label uppercase tracking-[0.14em] font-semibold">
                 {item.categoryLabel[locale]}
               </span>
 
@@ -132,7 +132,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
 
               <dl className="mt-5 pt-5 border-t border-[#120B1E]/10 space-y-2.5 text-xs sm:text-[13px]">
                 <div className="flex justify-between gap-3">
-                  <dt className="font-mono uppercase tracking-wider text-[#4E465E]">
+                  <dt className="font-label uppercase tracking-wider text-[#4E465E]">
                     {copy.portfolio.clientLabel}
                   </dt>
                   <dd className="font-semibold text-[#120B1E] text-right">
@@ -140,7 +140,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="font-mono uppercase tracking-wider text-[#4E465E]">
+                  <dt className="font-label uppercase tracking-wider text-[#4E465E]">
                     {copy.portfolio.locationLabel}
                   </dt>
                   <dd className="font-medium text-[#120B1E] text-right inline-flex items-center gap-1">
@@ -149,7 +149,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="font-mono uppercase tracking-wider text-[#4E465E]">
+                  <dt className="font-label uppercase tracking-wider text-[#4E465E]">
                     {copy.portfolio.formatLabel}
                   </dt>
                   <dd className="font-medium text-[#120B1E] text-right">
@@ -157,7 +157,7 @@ export const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="font-mono uppercase tracking-wider text-[#4E465E]">
+                  <dt className="font-label uppercase tracking-wider text-[#4E465E]">
                     {copy.portfolio.deliverablesLabel}
                   </dt>
                   <dd className="font-medium text-[#120B1E] text-right">

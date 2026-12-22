@@ -41,7 +41,7 @@ export const P2kBadgeMark: React.FC<P2kLogoProps> = ({ size = 44, className = ''
           y="63"
           textAnchor="middle"
           fill="#09060E"
-          fontFamily="'Plus Jakarta Sans', 'Syne', Arial, sans-serif"
+          className="font-brand"
           fontWeight="900"
           fontStyle="italic"
           fontSize="41"
@@ -55,7 +55,7 @@ export const P2kBadgeMark: React.FC<P2kLogoProps> = ({ size = 44, className = ''
           y="85"
           textAnchor="middle"
           fill="#09060E"
-          fontFamily="'Plus Jakarta Sans', Arial, sans-serif"
+          className="font-brand"
           fontWeight="500"
           fontSize="21.5"
           letterSpacing="-0.5"
@@ -85,13 +85,13 @@ export const P2kWordmark: React.FC<WordmarkProps> = ({
     <span className="inline-flex items-center gap-2.5 sm:gap-3">
       <P2kBadgeMark size={40} className="shrink-0 drop-shadow-[0_4px_14px_rgba(240,77,130,0.28)]" />
       <span className="flex flex-col leading-none text-left">
-        <span className={`text-[19px] sm:text-[21px] tracking-tight ${mainInk}`}>
+        <span className={`font-brand text-[19px] sm:text-[21px] tracking-tight ${mainInk}`}>
           <strong className="font-extrabold italic tracking-[-0.04em]">p2k</strong>
           <span className="font-medium tracking-[-0.01em]">Studio</span>
         </span>
         {showSubtitle && (
           <span
-            className={`mt-1 text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.2em] ${subInk}`}
+            className={`mt-1 text-[9.5px] sm:text-[10px] font-label uppercase tracking-[0.2em] ${subInk}`}
           >
             {subtitle}
           </span>

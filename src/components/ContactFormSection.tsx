@@ -84,7 +84,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
           fontSize="16"
           fontWeight="600"
           letterSpacing="5"
-          fontFamily="'Syne', sans-serif"
+          className="font-display"
         >
           <textPath href="#contactRingLeft">{copy.contact.ringLeft}</textPath>
         </text>
@@ -107,7 +107,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
           fontSize="16"
           fontWeight="600"
           letterSpacing="5"
-          fontFamily="'Syne', sans-serif"
+          className="font-display"
         >
           <textPath href="#contactRingRight">{copy.contact.ringRight}</textPath>
         </text>
@@ -116,7 +116,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
         {/* Heading */}
         <div className="text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B42254]">
+          <p className="font-label text-xs uppercase tracking-[0.2em] text-[#B42254]">
             {copy.contact.eyebrow}
           </p>
           <h2 className="mt-2 font-display font-extrabold text-[clamp(1.55rem,6vw,3.25rem)] leading-[1.06] tracking-[-0.02em] text-[#120B1E] break-words">
@@ -139,7 +139,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
               <div>
                 <label
                   htmlFor="p2k-name"
-                  className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
+                  className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
                 >
                   {copy.contact.nameLabel} <span className="text-[#B42254]">*</span>
                 </label>
@@ -177,7 +177,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
 
               {/* Selectable Services Checkboxes */}
               <fieldset>
-                <legend className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2.5">
+                <legend className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2.5">
                   {copy.contact.servicesLabel}
                 </legend>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -217,7 +217,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <label
                     htmlFor="p2k-reference"
-                    className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold"
+                    className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold"
                   >
                     {copy.contact.referenceLabel}
                   </label>
@@ -261,7 +261,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                       href={form.referenceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[#B42254] hover:underline inline-flex items-center gap-1 break-all"
+                      className="font-label text-[#B42254] hover:underline inline-flex items-center gap-1 break-all"
                     >
                       <span>{form.referenceUrl.replace('https://www.', '')}</span>
                       <ExternalLink className="w-3 h-3 shrink-0" />
@@ -275,7 +275,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                 <div>
                   <label
                     htmlFor="p2k-event-type"
-                    className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
+                    className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
                   >
                     {copy.contact.eventTypeLabel}
                   </label>
@@ -300,7 +300,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                 <div>
                   <label
                     htmlFor="p2k-date-location"
-                    className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
+                    className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
                   >
                     {copy.contact.dateLocationLabel}
                   </label>
@@ -325,7 +325,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
               <div>
                 <label
                   htmlFor="p2k-details"
-                  className="block text-xs font-mono uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
+                  className="block text-xs font-label uppercase tracking-[0.14em] text-[#120B1E] font-semibold mb-2"
                 >
                   {copy.contact.detailsLabel}
                 </label>
@@ -377,10 +377,10 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
               {/* Decoded Message Preview */}
               <div className="text-left rounded-2xl bg-[#F8F6F4] border border-[#120B1E]/12 p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#120B1E]/10">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B42254] font-semibold">
+                  <span className="font-label text-[11px] uppercase tracking-[0.14em] text-[#B42254] font-semibold">
                     {copy.contact.previewLabel}
                   </span>
-                  <span className="font-mono text-[11px] text-[#4E465E]">
+                  <span className="font-label text-[11px] text-[#4E465E]">
                     {BRAND_CONTACT.whatsappDisplay}
                   </span>
                 </div>
