@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cinema: #0B0712;
+  --color-cinema-surface: #140E20;
+  --color-cinema-card: #1A1228;
+  --color-gallery: #F8F6F4;
+  --color-sand: #EFECE8;
+  --color-tint: #F3EFF7;
+
+  --color-ink-dark: #120B1E;
+  --color-ink-muted: #4E465E;
+  --color-ink-light: #FAF8FC;
+  --color-ink-light-muted: #C4BCD2;
+
+  --color-brand-amber: #F59342;
+  --color-brand-magenta: #F04D82;
+  --color-brand-magenta-ink: #B42254;
+  --color-brand-violet: #8F26C8;
+  --color-brand-gold: #F5A623;
+  --color-brand-coral: #E85D2A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cinema);
+    color: var(--color-ink-light);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Accessible WCAG 2.2 AA Focus Ring */
+  :focus-visible {
+    outline: 2px solid #F04D82;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Signature P2K Logo Gradient */
+.p2k-gradient-ring {
+  background: linear-gradient(135deg, #F59342 0%, #E84A7F 52%, #8F26C8 100%);
+}
+
+.p2k-gradient-text {
+  background: linear-gradient(110deg, #F59342 0%, #F04D82 55%, #B966F5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.p2k-gradient-text-light-surface {
+  background: linear-gradient(110deg, #C9461E 0%, #B42254 55%, #6A1FA3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle film grain on cinema surfaces */
+.cinema-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Continuous rotating SVG rings (Célia Cakes architectural homage) */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+@keyframes float-gentle-alt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rec-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-spin-ring {
+  animation: spin-slow 38s linear infinite;
+}
+
+.animate-spin-ring-reverse {
+  animation: spin-slow-reverse 46s linear infinite;
+}
+
+.animate-float-a {
+  animation: float-gentle 6.5s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-gentle-alt 7.8s ease-in-out infinite;
+}
+
+.animate-rec-dot {
+  animation: rec-blink 1.6s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 46s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+.marquee-paused,
+.ring-paused {
+  animation-play-state: paused !important;
+}
+
+/* Chamfered bottom silhouette (Célia Cakes selection section geometry) */
+.chamfer-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 48px) 100%, 48px 100%, 0 calc(100% - 36px));
+}
+
+@media (max-width: 767px) {
+  .chamfer-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 20px));
+  }
+}
+
+/* Hide native scrollbar on horizontal snap tracks while keeping scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect prefers-reduced-motion strictly (Astra Web Design + WCAG 2.2) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-ring,
+  .animate-spin-ring-reverse,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-rec-dot,
+  .marquee-track {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

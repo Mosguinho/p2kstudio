@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="p2kGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59342"/>
+      <stop offset="52%" stop-color="#E84A7F"/>
+      <stop offset="100%" stop-color="#8F26C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#p2kGrad)"/>
+  <circle cx="60" cy="60" r="53" fill="#FFFFFF"/>
+  <text x="58" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="40" letter-spacing="-2" fill="#0D0814">p2k</text>
+  <text x="66" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="22" letter-spacing="-0.5" fill="#0D0814">Studio</text>
+</svg>
